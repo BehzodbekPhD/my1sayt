@@ -1,0 +1,25 @@
+# Maxfiy sozlamalar (parol, kalit, token)
+.env
+.env.*
+!.env.example
+
+# Netlify mahalliy papkasi
+.netlify/
+
+# Operatsion tizim fayllari
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Muharrir va vaqtinchalik fayllar
+.vscode/
+.idea/
+*.swp
+*.tmp
+*.log
+
+# Claude Code mahalliy sozlamalari
+.claude/settings.local.json
+
+# Node (kelajakda kerak bo'lsa)
+node_modules/

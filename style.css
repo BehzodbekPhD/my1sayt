@@ -1,0 +1,344 @@
+:root {
+  --bg: #f2f5f9;
+  --card: #ffffff;
+  --ink: #172231;
+  --muted: #586679;
+  --accent: #1b4a7a;
+  --line: #dce3eb;
+  --accent-hover: #133659;
+  --on-accent: #ffffff;
+  --tag-bg: #e3ebf4;
+  --shadow: rgba(23, 34, 49, .08);
+  --hero-bg: #e4e9ef;
+  --photo-bg: #cfd8e2;
+  --display: "Oswald", "Arial Narrow", Impact, sans-serif;
+  --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+}
+/* Tungi rejim */
+html.dark {
+  --bg: #0f1620;
+  --card: #16202c;
+  --ink: #e4eaf2;
+  --muted: #9aa8b9;
+  --accent: #6fa3d9;
+  --line: #263341;
+  --accent-hover: #8fb9e4;
+  --on-accent: #0f1620;
+  --tag-bg: #1f3349;
+  --shadow: rgba(0, 0, 0, .35);
+  --hero-bg: #141e2a;
+  --photo-bg: #22303f;
+}
+body { transition: background .2s, color .2s; }
+.theme-toggle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  font-size: 20px;
+  cursor: pointer;
+  box-shadow: 0 2px 8px var(--shadow);
+  transition: transform .15s;
+}
+.theme-toggle:hover { transform: scale(1.08); }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.6;
+}
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+h1, h2, h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: normal;
+  line-height: 1.2;
+}
+
+/* Hero */
+.hero-wrap {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 16px;
+}
+.hero {
+  background: var(--hero-bg);
+  border-radius: 28px;
+  padding: 28px 56px 44px;
+  transition: background .2s;
+}
+.hero-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 17px;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+}
+.dot {
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+.nav-right { display: flex; align-items: center; gap: 12px; }
+
+.hero-main {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 40px;
+  align-items: center;
+  margin-top: 32px;
+}
+.hello {
+  font-family: var(--serif);
+  font-size: 28px;
+  line-height: 1.2;
+}
+.headline {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: clamp(46px, 6.4vw, 84px);
+  line-height: .98;
+  text-transform: uppercase;
+  letter-spacing: -.5px;
+  margin-top: 14px;
+}
+.headline em {
+  display: block;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-style: italic;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: .92em;
+  line-height: 1.05;
+}
+.about {
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--muted);
+  margin: 24px 0 30px;
+  font-size: 17px;
+  max-width: 460px;
+}
+
+/* Qora "pill" tugma */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--ink);
+  color: var(--bg);
+  text-decoration: none;
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: 15px;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  padding: 7px 7px 7px 24px;
+  border-radius: 999px;
+  transition: transform .15s;
+}
+.pill:hover { transform: translateY(-2px); }
+.pill-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 17px;
+}
+.pill-sm { padding: 10px 22px; font-size: 14px; }
+
+.hero-photo {
+  position: relative;
+  justify-self: end;
+  width: 100%;
+  max-width: 440px;
+  height: 540px;
+  border-radius: 24px 24px 220px 220px;
+  background: var(--photo-bg);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Hero ostidagi qator */
+.hero-features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 48px;
+}
+.hero-features > div {
+  padding: 0 28px;
+  border-left: 1px solid var(--line);
+}
+.hero-features > div:first-child { padding-left: 0; border-left: 0; }
+.hero-features h3 {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 15px;
+  text-transform: uppercase;
+  letter-spacing: .3px;
+}
+.hero-features p {
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--muted);
+  font-size: 14px;
+  margin-top: 6px;
+}
+.hero-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 25%;
+  color: transparent; /* rasm yo'q bo'lsa alt matni ko'rinmasin */
+  font-size: 0;
+}
+.initials {
+  color: #fff;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 72px;
+  letter-spacing: 2px;
+}
+
+/* Buttons */
+.buttons {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 32px;
+}
+.btn {
+  flex: 0 1 auto;
+  text-align: center;
+  text-decoration: none;
+  padding: 13px 24px;
+  border-radius: 4px;
+  font-weight: 600;
+  font-size: 15px;
+  border: 1.5px solid var(--accent);
+  transition: background .15s, color .15s;
+}
+.btn-primary { background: var(--accent); color: var(--on-accent); }
+.btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+.btn-outline { color: var(--accent); background: transparent; }
+.btn-outline:hover { background: var(--accent); color: var(--on-accent); }
+
+/* Xizmatlar */
+.service { padding: 56px 0; }
+.service.alt {
+  background: var(--card);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.service-inner {
+  display: flex;
+  gap: 32px;
+  align-items: flex-start;
+}
+.service-num {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 48px;
+  line-height: 1;
+  color: var(--accent);
+  opacity: .35;
+  min-width: 70px;
+}
+.service h2 { font-size: 26px; margin-bottom: 10px; }
+.service p { color: var(--muted); font-size: 17px; max-width: 680px; }
+
+/* Bo'lim sarlavhalari */
+.section-title {
+  font-size: 30px;
+  margin-bottom: 28px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+/* Loyihalarim */
+.projects {
+  padding: 72px 0;
+  background: var(--card);
+  border-top: 1px solid var(--line);
+}
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+.project-card {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--accent);
+  border-radius: 6px;
+  padding: 28px 24px;
+  transition: transform .15s, box-shadow .15s;
+}
+.project-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px var(--shadow);
+}
+.tag {
+  display: inline-block;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--accent);
+  background: var(--tag-bg);
+  padding: 3px 10px;
+  border-radius: 20px;
+  margin-bottom: 14px;
+}
+.project-card h3 { font-size: 21px; margin-bottom: 8px; }
+.project-card p { color: var(--muted); font-size: 15px; }
+
+/* Aloqa */
+.contact { padding: 72px 0; }
+.contact-inner { text-align: center; }
+.contact .buttons { justify-content: center; margin-top: 0; }
+.note {
+  margin-top: 14px;
+  font-size: 15px;
+  color: var(--muted);
+  text-align: center;
+}
+footer {
+  padding: 24px 0 32px;
+  font-size: 13px;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* Telefon */
+@media (max-width: 720px) {
+  .hero-wrap { padding: 10px; }
+  .hero { padding: 20px 20px 32px; border-radius: 22px; }
+  .logo { font-size: 14px; }
+  .hero-main { grid-template-columns: 1fr; gap: 28px; margin-top: 24px; }
+  .hero-photo { order: -1; justify-self: center; height: 400px; max-width: 340px; border-radius: 20px 20px 170px 170px; }
+  .hello { font-size: 24px; }
+  .hero-features { grid-template-columns: 1fr; margin-top: 32px; }
+  .hero-features > div,
+  .hero-features > div:first-child { padding: 14px 0; border-left: 0; border-top: 1px solid var(--line); }
+  .service-inner { gap: 18px; }
+  .service-num { font-size: 36px; min-width: 48px; }
+  .btn { flex: 1 1 200px; }
+}
