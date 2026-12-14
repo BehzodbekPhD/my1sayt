@@ -27,8 +27,8 @@ document.addEventListener('DOMContentLoaded', function () {
   });
   update();
 
-  // Rasm (photo.jpg) topilmasa, o'rniga bosh harflar (BE) ko'rinadi.
-  document.querySelectorAll('.hero-photo img').forEach(function (img) {
+  // Rasm (photo.jpg) topilmasa, hero faqat qorong'i fon bilan qoladi.
+  document.querySelectorAll('.hero-bg').forEach(function (img) {
     function hide() { img.style.display = 'none'; }
     if (img.complete && img.naturalWidth === 0) hide();
     img.addEventListener('error', hide);

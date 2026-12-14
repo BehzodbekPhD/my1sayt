@@ -3,14 +3,18 @@
 ## Loyiha
 - Transport muhandisligi tayanch doktoranti Behzodbek Esonboyevning bir sahifali sayti.
 - O'quvchilar: ustozlar, o'quvchilar va biznes hamkorlar.
-- Bo'limlar: hero (rasm + sarlavha), 3 ta xizmat, Loyihalarim (kartalar), Aloqa (telefon, Telegram).
-- Joylash rejasi: Netlify, magenta-parfait-2bc478 loyihasi (hali joylanmagan).
+- Muassasa: Andijon davlat texnika instituti.
+- Bo'limlar: hero (qorong'i, rasm fonli, menyu ichida), qisqa faktlar, Faoliyat yo'nalishlari, Loyihalarim (kartalar), Aloqa (telefon, Telegram).
+- Joylangan: GitHub Pages, https://behzodbekphd.github.io/my1sayt/ (repo: BehzodbekPhD/my1sayt, ochiq).
 
 ## Uslub
-- Professional, minimalistik, ta'limiy (education) ko'rinish.
-- Sovuq ranglar: fon #f2f5f9, matn #172231, asosiy ko'k #1b4a7a; tungi rejim ham bor.
-- Ranglarni faqat style.css boshidagi o'zgaruvchilar (--bg, --ink, --accent...) orqali o'zgartir.
-- Shriftlar: sarlavha Oswald, qiya yozuv Instrument Serif, matn Georgia.
+- Hero: qorong'i blok (#0b1016), o'ng tomonda rasm, chap tomonga qorong'i o'tish, yumaloq burchak 20px.
+  Ichida menyu (logo, havolalar, oq "Bog'lanish" tugmasi) va pastda shishasimon qutichalar.
+- Hero'dan pastki qismlar: jiddiy, ilmiy (akademik) ko'rinish — tinch ranglar, tartibli tuzilma, kam bezak.
+- Ranglar: fon #ffffff, matn #15202e, asosiy ko'k #123a63; tungi rejim ham bor (hero har doim qorong'i).
+- Ranglarni faqat style.css boshidagi o'zgaruvchilar (--bg, --ink, --accent, --hero-bg...) orqali o'zgartir.
+- Shriftlar: hero sarlavhasi Barlow Condensed, boshqa sarlavhalar Source Serif 4, matn Inter (Google Fonts).
+- Hero'dan tashqarida yumaloqlik kam (3-4px), bo'limlar ingichka chiziqlar bilan ajratiladi.
 - Matnlar o'zbek tilida (lotin), sodda va hurmatli ohangda.
 - Faktlarni o'zingdan to'qima: noma'lum joyga aniq namunaviy matn qo'y va aytib o't.
 

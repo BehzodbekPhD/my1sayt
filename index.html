@@ -6,95 +6,111 @@
   <title>Behzodbek Esonboyev — Tayanch doktorant</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Instrument+Serif:ital@0;1&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Inter:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="style.css">
   <script src="script.js"></script>
 </head>
 <body>
 
   <!-- HERO -->
-  <div class="hero-wrap">
-    <header class="hero">
+  <div class="hero-shell">
+    <section class="hero">
+
+      <!-- Fon rasmi: shu papkadagi photo.jpg -->
+      <img class="hero-bg" src="photo.jpg" alt="">
+      <span class="hero-veil"></span>
+
       <nav class="hero-nav">
-        <span class="logo"><span class="dot"></span>Behzodbek Esonboyev</span>
+        <span class="logo"><span class="logo-mark"></span>Behzodbek Esonboyev</span>
+
+        <div class="nav-links">
+          <a class="active" href="#">Bosh sahifa</a>
+          <a href="#faoliyat">Faoliyat</a>
+          <a href="#loyihalar">Loyihalar</a>
+          <a href="#aloqa">Aloqa</a>
+        </div>
+
         <div class="nav-right">
           <button class="theme-toggle" id="themeToggle" type="button" aria-label="Tungi rejimni yoqish" title="Tungi rejim">🌙</button>
-          <a class="pill pill-sm" href="#aloqa">Aloqa</a>
+          <a class="cta" href="#aloqa">Bog'lanish <span class="cta-arrow">↗</span></a>
         </div>
       </nav>
 
-      <div class="hero-main">
-        <div class="hero-text">
-          <p class="hello">Salom, men Behzodbek,</p>
-          <h1 class="headline">
-            Transport
-            <em>muhandisligi</em>
-            doktoranti
-          </h1>
-          <p class="about">
-            Men transport muhandisligi sohasida faoliyat yurituvchi tayanch doktorantman.
-            Ilmiy izlanishlarimni ta'lim va amaliyot bilan bog'lab, ustozlarim, o'quvchilarim
-            va biznes hamkorlarim bilan birgalikda yangi natijalarga erishishga intilaman.
-          </p>
-          <a class="pill" href="#aloqa">Bog'lanish <span class="pill-arrow">→</span></a>
-        </div>
-        <div class="hero-photo">
-          <!-- Rasmingiz shu papkada "photo.jpg" nomi bilan turadi -->
-          <img src="photo.jpg" alt="Behzodbek Esonboyev">
-          <span class="initials">BE</span>
-        </div>
+      <div class="hero-body">
+        <p class="eyebrow">Transport muhandisligi doktoranti</p>
+        <h1 class="headline">Har bir izlanish —<br>yangi yo'l</h1>
+        <p class="lede">
+          Elektromobillarga texnik xizmat ko'rsatish vaqt me'yorlari bo'yicha ilmiy
+          izlanish olib boraman — Andijon davlat texnika institutida.
+        </p>
+        <a class="ghost-btn" href="#loyihalar">Loyihalarimni ko'rish</a>
       </div>
 
-      <div class="hero-features">
-        <div>
-          <h3>Ilmiy tadqiqot</h3>
-          <p>Elektromobillarga texnik xizmat ko'rsatish vaqt me'yorlari.</p>
-        </div>
-        <div>
-          <h3>Darslik yozish</h3>
-          <p>Soha bo'yicha darslik ustida ishlayapman.</p>
-        </div>
-        <div>
-          <h3>Innovatsiyalar</h3>
-          <p>Sun'iy intellekt, innovatsion texnologiyalar va tadbirkorlik.</p>
-        </div>
+      <div class="hero-cards">
+        <article class="hero-card">
+          <span class="hero-card-icon">◎</span>
+          <p><strong>[Raqam] ta ilmiy maqola</strong><br>[qisqa izoh]</p>
+        </article>
+        <article class="hero-card">
+          <span class="hero-card-icon">★</span>
+          <p><strong>[Yutuq yoki ko'rsatkich]</strong><br>[qisqa izoh]</p>
+        </article>
       </div>
-    </header>
+
+    </section>
   </div>
 
-  <!-- XIZMATLAR -->
-  <section class="service">
-    <div class="container service-inner">
-      <span class="service-num">01</span>
+  <!-- QISQA FAKTLAR -->
+  <section class="facts">
+    <div class="container facts-grid">
       <div>
-        <h2>Ilmiy tadqiqot</h2>
-        <p>Elektromobillarning texnik ekspluatatsiyasi va ularga texnik xizmat ko'rsatish vaqt me'yorlarini ishlab chiqish bo'yicha ilmiy tadqiqot olib bormoqdaman.</p>
+        <h3>Ilmiy tadqiqot</h3>
+        <p>Elektromobillarga texnik xizmat ko'rsatish vaqt me'yorlari.</p>
+      </div>
+      <div>
+        <h3>Darslik yozish</h3>
+        <p>Soha bo'yicha darslik ustida ishlayapman.</p>
+      </div>
+      <div>
+        <h3>Innovatsiyalar</h3>
+        <p>Sun'iy intellekt, innovatsion texnologiyalar va tadbirkorlik.</p>
       </div>
     </div>
   </section>
 
-  <section class="service alt">
-    <div class="container service-inner">
-      <span class="service-num">02</span>
-      <div>
-        <h2>Darslik yozish</h2>
-        <p>Soha bo'yicha darslik yozish ustida ishlayapman.</p>
-      </div>
-    </div>
-  </section>
+  <!-- FAOLIYAT YO'NALISHLARI -->
+  <section class="services" id="faoliyat">
+    <div class="container">
+      <h2 class="section-title">Faoliyat yo'nalishlari</h2>
 
-  <section class="service">
-    <div class="container service-inner">
-      <span class="service-num">03</span>
-      <div>
-        <h2>Sun'iy intellekt va innovatsiyalar</h2>
-        <p>Sun'iy intellekt, innovatsion texnologiyalar va tadbirkorlikka qiziqaman.</p>
-      </div>
+      <article class="service-row">
+        <span class="service-num">01</span>
+        <div>
+          <h3>Ilmiy tadqiqot</h3>
+          <p>Elektromobillarning texnik ekspluatatsiyasi va ularga texnik xizmat ko'rsatish vaqt me'yorlarini ishlab chiqish bo'yicha ilmiy tadqiqot olib bormoqdaman.</p>
+        </div>
+      </article>
+
+      <article class="service-row">
+        <span class="service-num">02</span>
+        <div>
+          <h3>Darslik yozish</h3>
+          <p>Soha bo'yicha darslik yozish ustida ishlayapman.</p>
+        </div>
+      </article>
+
+      <article class="service-row">
+        <span class="service-num">03</span>
+        <div>
+          <h3>Sun'iy intellekt va innovatsiyalar</h3>
+          <p>Sun'iy intellekt, innovatsion texnologiyalar va tadbirkorlikka qiziqaman.</p>
+        </div>
+      </article>
     </div>
   </section>
 
   <!-- LOYIHALARIM -->
-  <section class="projects">
+  <section class="projects" id="loyihalar">
     <div class="container">
       <h2 class="section-title">Loyihalarim</h2>
       <div class="project-grid">
@@ -121,15 +137,20 @@
   <section class="contact" id="aloqa">
     <div class="container contact-inner">
       <h2 class="section-title">Aloqa</h2>
-      <div class="buttons">
-        <a class="btn btn-primary" href="tel:+998941010919">📞 +998 94 101 09 19</a>
-        <a class="btn btn-outline" href="https://t.me/Behzodbek_007" target="_blank" rel="noopener">✈ Telegram: @Behzodbek_007</a>
-      </div>
       <p class="note">Savolingiz bormi — yozing, javob beraman.</p>
+      <div class="buttons">
+        <a class="btn btn-primary" href="tel:+998941010919">+998 94 101 09 19</a>
+        <a class="btn btn-outline" href="https://t.me/Behzodbek_007" target="_blank" rel="noopener">Telegram: @Behzodbek_007</a>
+      </div>
     </div>
   </section>
 
-  <footer>© 2026 Behzodbek Esonboyev</footer>
+  <footer>
+    <div class="container">
+      <p>Behzodbek Esonboyev<span class="sep">·</span>Andijon davlat texnika instituti</p>
+      <p class="copy">© 2026</p>
+    </div>
+  </footer>
 
 </body>
 </html>
