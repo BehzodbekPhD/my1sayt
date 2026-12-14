@@ -645,15 +645,19 @@ footer .copy { margin-top: 4px; }
 @media (max-width: 760px) {
   .hero-shell { padding: 10px; }
   .hero { min-height: 0; border-radius: 16px; }
-  .hero-bg { width: 100%; opacity: .45; }
+  .hero-bg {
+    width: 100%;
+    opacity: .34;              /* matn ustida tinch tursin */
+    object-position: center 12%;
+  }
   .hero-veil {
     background:
       linear-gradient(to top,
         var(--hero-bg) 0%,
-        rgba(11, 16, 22, .9) 42%,
-        rgba(11, 16, 22, .7) 100%);
+        rgba(11, 16, 22, .94) 46%,
+        rgba(11, 16, 22, .62) 100%);
   }
-  .hero-body { padding: 150px 22px 32px; }
+  .hero-body { padding: 128px 22px 32px; }
   .hero-cards { grid-template-columns: 1fr; padding: 0 22px 24px; }
   .facts-grid { grid-template-columns: 1fr; gap: 22px; }
   .services, .projects, .awards, .faq, .contact { padding: 52px 0; }
@@ -664,13 +668,10 @@ footer .copy { margin-top: 4px; }
    ========================================================= */
 @media (max-width: 480px) {
   .container { padding: 0 20px; }
-  .hero-nav { padding: 14px 14px; gap: 8px; }
+  .hero-nav { padding: 12px 12px; gap: 8px; }
   .logo { font-size: 13px; gap: 7px; }
   .logo-mark { width: 14px; height: 14px; }
-  .theme-toggle { width: 31px; height: 31px; font-size: 13px; }
-  .cta { padding: 4px 4px 4px 13px; font-size: 12.5px; gap: 7px; }
-  .cta-arrow { width: 24px; height: 24px; font-size: 12px; }
-  .hero-body { padding: 120px 18px 28px; }
+  .hero-body { padding: 108px 18px 28px; }
   .hero-body .eyebrow { font-size: 17px; }
   .lede { font-size: 16px; margin-top: 20px; }
   .hero-cards { padding: 0 18px 20px; }
@@ -678,12 +679,49 @@ footer .copy { margin-top: 4px; }
   .service-num { padding-top: 0; }
   .btn { flex: 1 1 100%; }
 
-  /* Telefonda yopishqoq menyuda faqat havolalar qoladi */
+  /* Barmoq uchun yetarli katta bosish joylari */
+  .theme-toggle { width: 38px; height: 38px; font-size: 14px; }
+  .cta {
+    padding: 5px 5px 5px 14px;
+    font-size: 13px;
+    gap: 7px;
+  }
+  .cta-arrow { width: 28px; height: 28px; font-size: 13px; }
+  .ghost-btn { padding: 13px 26px; }
+
+  /* Telefonda yopishqoq menyuda faqat havolalar qoladi.
+     Havolalar sig'masa yonga suriladi, o'ng chetdagi soya
+     yana havola borligini ko'rsatib turadi. */
   .sticky-logo { display: none; }
-  .sticky-inner { justify-content: flex-start; min-height: 50px; }
-  section[id] { scroll-margin-top: 62px; }
+  .sticky-inner {
+    justify-content: flex-start;
+    min-height: 48px;
+    padding: 0 12px;
+    position: relative;
+  }
+  .sticky-links { gap: 0; }
+  .sticky-links a {
+    font-size: 13px;
+    padding: 12px 8px;
+  }
+  .sticky-bar::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 26px;
+    height: 100%;
+    pointer-events: none;
+    background: linear-gradient(to right, transparent, var(--bg));
+  }
+
+  section[id] { scroll-margin-top: 60px; }
   .qa summary { font-size: 17px; }
   .qa > p { padding-left: 38px; }
+
+  /* Loyiha kartalari uzun ustun bo'lib cho'zilmasin */
+  .project-thumb { aspect-ratio: 16 / 9; }
+  .project-body { padding: 18px 18px 20px; }
 }
 
 /* =========================================================
