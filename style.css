@@ -51,7 +51,8 @@ html { scroll-behavior: smooth; }
 /* Bo'lim sarlavhasi yopishqoq menyu ostida qolib ketmasin */
 section[id] { scroll-margin-top: 76px; }
 
-/* Harakatni kamaytirishni so'raganlarda silliq o'tish o'chadi */
+/* Harakatni kamaytirishni so'raganlarda silliq o'tish o'chadi
+   (jonlanishlar fayl oxirida, "JONLANISH" bo'limida o'chiriladi) */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .sticky-bar { transition: none; }
@@ -683,4 +684,69 @@ footer .copy { margin-top: 4px; }
   section[id] { scroll-margin-top: 62px; }
   .qa summary { font-size: 17px; }
   .qa > p { padding-left: 38px; }
+}
+
+/* =========================================================
+   JONLANISH — yengil va tez
+   Hamma harakat 0.15–0.45 soniya oralig'ida.
+   ".js" belgisini script.js qo'shadi: JS o'chiq bo'lsa
+   hech narsa yashirinmaydi, hamma matn ko'rinib turadi.
+   ========================================================= */
+
+/* 1. Scroll: bo'lim ekranga kirganda pastdan ko'tarilib chiqadi.
+   Harakat @keyframes orqali beriladi: shunda tugagach element
+   o'z holiga qaytadi va hover ko'tarilishi ishlayveradi. */
+.js .reveal { opacity: 0; }
+.js .reveal.in {
+  opacity: 1;
+  animation: rise .4s ease-out backwards;
+}
+/* Yonma-yon turgan kartalar ketma-ket chiqadi */
+.js .project-card:nth-child(2).in,
+.js .award:nth-child(2).in,
+.js .service-row:nth-child(3).in { animation-delay: .06s; }
+.js .project-card:nth-child(3).in,
+.js .award:nth-child(3).in,
+.js .service-row:nth-child(4).in { animation-delay: .12s; }
+
+/* 2. Karta ustiga sichqoncha kelganda biroz ko'tariladi */
+.project-card {
+  transition: transform .15s ease, border-color .15s, box-shadow .15s;
+}
+.project-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px var(--shadow);
+}
+.award { transition: transform .15s ease; }
+.award:hover { transform: translateY(-3px); }
+
+/* 3. Savol-javob: javob yumshoq tushadi */
+.qa[open] > p { animation: qa-open .2s ease-out; }
+@keyframes qa-open {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* 4. Sahifa ochilganda hero matni ketma-ket chiqadi */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: none; }
+}
+.js .hero-body > * { animation: rise .45s ease-out both; }
+.js .hero-body .eyebrow  { animation-delay: .05s; }
+.js .hero-body .headline { animation-delay: .11s; }
+.js .hero-body .lede     { animation-delay: .17s; }
+.js .hero-body .ghost-btn { animation-delay: .23s; }
+
+/* Harakatni kamaytirishni so'raganlarda jonlanish butunlay o'chadi */
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal,
+  .js .reveal.in {
+    opacity: 1;
+    animation: none;
+  }
+  .js .hero-body > * { animation: none; }
+  .qa[open] > p { animation: none; }
+  .project-card, .award { transition: none; }
+  .project-card:hover, .award:hover { transform: none; box-shadow: none; }
 }

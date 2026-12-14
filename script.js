@@ -5,6 +5,10 @@ function getSaved() { try { return localStorage.getItem('theme'); } catch (e) { 
 function save(v) { try { localStorage.setItem('theme', v); } catch (e) {} }
 
 (function () {
+  // JS ishlayotganining belgisi. Jonlanish faqat shu belgi bo'lsa qo'llanadi,
+  // ya'ni JS o'chiq bo'lsa hech qanday matn yashirinib qolmaydi.
+  document.documentElement.classList.add('js');
+
   var saved = getSaved();
   var dark = saved ? saved === 'dark'
     : window.matchMedia('(prefers-color-scheme: dark)').matches;
@@ -42,6 +46,39 @@ document.addEventListener('DOMContentLoaded', function () {
       });
     }
   }
+
+  // Scroll: bo'lim ekranga kirganda yumshoq paydo bo'ladi (bir marta).
+  var reveals = document.querySelectorAll('.reveal');
+  function showAll() {
+    reveals.forEach(function (el) { el.classList.add('in'); });
+  }
+  try {
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries, obs) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) {
+            e.target.classList.add('in');
+            obs.unobserve(e.target);
+          }
+        });
+      }, { rootMargin: '0px 0px -8% 0px', threshold: .08 });
+      reveals.forEach(function (el) { io.observe(el); });
+    } else {
+      showAll();
+    }
+  } catch (e) {
+    showAll();
+  }
+  // Ehtiyot chorasi: nimadir ishlamasa ham matn ko'rinib qolsin.
+  window.addEventListener('load', function () {
+    setTimeout(function () {
+      reveals.forEach(function (el) {
+        if (!el.classList.contains('in') && el.getBoundingClientRect().top < window.innerHeight) {
+          el.classList.add('in');
+        }
+      });
+    }, 1200);
+  });
 
   // Rasm (photo.jpg) topilmasa, hero faqat qorong'i fon bilan qoladi.
   document.querySelectorAll('.hero-bg').forEach(function (img) {
