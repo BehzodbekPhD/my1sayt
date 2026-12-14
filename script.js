@@ -27,6 +27,22 @@ document.addEventListener('DOMContentLoaded', function () {
   });
   update();
 
+  // Yopishqoq menyu: hero ko'rinmay qolganda paydo bo'ladi.
+  var bar = document.getElementById('stickyBar');
+  var hero = document.getElementById('heroShell');
+  if (bar && hero) {
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        bar.classList.toggle('visible', !entries[0].isIntersecting);
+      }, { rootMargin: '-60px 0px 0px 0px' }).observe(hero);
+    } else {
+      // Eski brauzerlar uchun oddiy yo'l
+      window.addEventListener('scroll', function () {
+        bar.classList.toggle('visible', window.pageYOffset > hero.offsetHeight - 60);
+      });
+    }
+  }
+
   // Rasm (photo.jpg) topilmasa, hero faqat qorong'i fon bilan qoladi.
   document.querySelectorAll('.hero-bg').forEach(function (img) {
     function hide() { img.style.display = 'none'; }

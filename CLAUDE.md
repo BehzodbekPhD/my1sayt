@@ -4,7 +4,9 @@
 - Transport muhandisligi tayanch doktoranti Behzodbek Esonboyevning bir sahifali sayti.
 - O'quvchilar: ustozlar, o'quvchilar va biznes hamkorlar.
 - Muassasa: Andijon davlat texnika instituti.
-- Bo'limlar: hero (qorong'i, rasm fonli, menyu ichida), qisqa faktlar, Faoliyat yo'nalishlari, Loyihalarim (kartalar), Aloqa (telefon, Telegram).
+- Bo'limlar: hero (qorong'i, rasm fonli, menyu ichida), qisqa faktlar, Faoliyat yo'nalishlari,
+  Loyihalarim (rasmli kartalar), Yutuqlarim, Savol-javob, Aloqa (telefon, Telegram).
+- Sahifa tepasida yopishqoq menyu bor: hero'dan pastga o'tilganda paydo bo'ladi (script.js).
 - Joylangan: GitHub Pages, https://behzodbekphd.github.io/my1sayt/ (repo: BehzodbekPhD/my1sayt, ochiq).
 
 ## Uslub

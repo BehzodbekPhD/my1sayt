@@ -45,6 +45,18 @@ html.dark {
    ========================================================= */
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
+/* Menyudan bo'limga silliq o'tish */
+html { scroll-behavior: smooth; }
+
+/* Bo'lim sarlavhasi yopishqoq menyu ostida qolib ketmasin */
+section[id] { scroll-margin-top: 76px; }
+
+/* Harakatni kamaytirishni so'raganlarda silliq o'tish o'chadi */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .sticky-bar { transition: none; }
+}
+
 body {
   font-family: var(--sans);
   background: var(--bg);
@@ -75,6 +87,58 @@ a { color: var(--accent); }
   color: var(--muted);
   opacity: .55;
 }
+
+/* =========================================================
+   YOPISHQOQ MENYU
+   Hero'dan pastga o'tilganda paydo bo'ladi (script.js qo'shadi).
+   ========================================================= */
+.sticky-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  transform: translateY(-100%);
+  transition: transform .22s ease;
+}
+.sticky-bar.visible { transform: translateY(0); }
+
+.sticky-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 56px;
+}
+.sticky-logo {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 15.5px;
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.sticky-links {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.sticky-links::-webkit-scrollbar { display: none; }
+.sticky-links a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 7px 11px;
+  border-radius: 4px;
+  white-space: nowrap;
+  transition: color .15s, background .15s;
+}
+.sticky-links a:hover { color: var(--accent); background: var(--card); }
 
 /* =========================================================
    HERO — qorong'i, rasm fonli tepa blok
@@ -165,18 +229,12 @@ a { color: var(--accent); }
   text-decoration: none;
   font-size: 14.5px;
   font-weight: 500;
-  padding: 8px 16px;
+  padding: 8px 13px;
   border-radius: 999px;
   white-space: nowrap;
   transition: background .15s, color .15s;
 }
-.nav-links a:hover { color: var(--hero-ink); background: rgba(255, 255, 255, .08); }
-.nav-links a.active {
-  color: var(--hero-ink);
-  background: rgba(255, 255, 255, .14);
-  border: 1px solid var(--hero-faint);
-  padding: 7px 15px;
-}
+.nav-links a:hover { color: var(--hero-ink); background: rgba(255, 255, 255, .1); }
 
 .nav-right {
   display: flex;
@@ -425,13 +483,27 @@ a { color: var(--accent); }
   background: var(--bg);
   border: 1px solid var(--line);
   border-radius: 3px;
-  padding: 24px 22px;
+  overflow: hidden;
   transition: border-color .15s, box-shadow .15s;
 }
 .project-card:hover {
   border-color: var(--accent);
   box-shadow: 0 4px 14px var(--shadow);
 }
+
+/* Karta rasmi uchun joy — keyin shu yerga rasm qo'yiladi */
+.project-thumb {
+  aspect-ratio: 16 / 10;
+  background: var(--tag-bg);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: .06em;
+}
+.project-body { padding: 20px 22px 24px; }
 .tag {
   display: inline-block;
   font-size: 11px;
@@ -449,6 +521,89 @@ a { color: var(--accent); }
   margin-top: 8px;
   color: var(--muted);
   font-size: 15px;
+}
+
+/* =========================================================
+   YUTUQLARIM
+   ========================================================= */
+.awards { padding: 72px 0; }
+.award-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 20px;
+}
+.award {
+  padding: 22px 0 0;
+  border-top: 2px solid var(--accent);
+}
+.award-year {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+.award h3 { font-size: 19px; }
+.award p {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+/* =========================================================
+   SAVOL-JAVOB
+   ========================================================= */
+.faq {
+  padding: 72px 0;
+  background: var(--card);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.qa { border-bottom: 1px solid var(--line); }
+.qa:first-of-type { border-top: 1px solid var(--line); }
+
+.qa summary {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 18px 0;
+  cursor: pointer;
+  list-style: none;
+  font-family: var(--serif);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--ink);
+  transition: color .15s;
+}
+.qa summary::-webkit-details-marker { display: none; }
+.qa summary:hover { color: var(--accent); }
+
+/* Chapdagi + / − belgisi */
+.qa summary::before {
+  content: "+";
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin-top: 2px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--sans);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--accent);
+}
+.qa[open] summary::before { content: "−"; }
+
+.qa > p {
+  padding: 0 0 20px 38px;
+  color: var(--muted);
+  max-width: 62ch;
 }
 
 /* =========================================================
@@ -500,7 +655,7 @@ footer .copy { margin-top: 4px; }
   .hero-body { padding: 150px 22px 32px; }
   .hero-cards { grid-template-columns: 1fr; padding: 0 22px 24px; }
   .facts-grid { grid-template-columns: 1fr; gap: 22px; }
-  .services, .projects, .contact { padding: 52px 0; }
+  .services, .projects, .awards, .faq, .contact { padding: 52px 0; }
 }
 
 /* =========================================================
@@ -521,4 +676,11 @@ footer .copy { margin-top: 4px; }
   .service-row { grid-template-columns: 1fr; gap: 6px; }
   .service-num { padding-top: 0; }
   .btn { flex: 1 1 100%; }
+
+  /* Telefonda yopishqoq menyuda faqat havolalar qoladi */
+  .sticky-logo { display: none; }
+  .sticky-inner { justify-content: flex-start; min-height: 50px; }
+  section[id] { scroll-margin-top: 62px; }
+  .qa summary { font-size: 17px; }
+  .qa > p { padding-left: 38px; }
 }
