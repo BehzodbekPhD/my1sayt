@@ -22,6 +22,8 @@
 
 ## Texnik chegaralar
 - Faqat oddiy HTML + CSS + JS: index.html, style.css, script.js, photo.jpg.
+- Qo'shimcha fayllar: favicon.svg, favicon.png (saytcha belgisi),
+  og-image.jpg (havola kartasi rasmi, 1200x630).
 - Freymvork, build tizimi va murakkab kutubxonalar yo'q.
 - Sayt telefonda ham to'g'ri ko'rinishi va tungi rejimda o'qilishi shart.
 - Parol, kalit yoki tokenni hech qachon faylga yozma.
